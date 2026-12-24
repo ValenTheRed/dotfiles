@@ -56,41 +56,6 @@ local toggle_document_highlight = (function()
 	end
 end)()
 
-local efm_eslintd = {
-	lintSource = "efm/eslint_d",
-	lintCommand =
-	'eslint_d --no-color --format unix --stdin-filename "${INPUT}" --stdin',
-	lintStdin = true,
-	lintFormats = { "%f:%l:%c: %m" },
-	lintIgnoreExitCode = true,
-	rootMarkers = {
-		".eslintrc",
-		".eslintrc.cjs",
-		".eslintrc.js",
-		".eslintrc.json",
-		".eslintrc.yaml",
-		".eslintrc.yml",
-		"eslint.config.js",
-		"eslint.config.cjs",
-		"eslint.config.mjs",
-	},
-}
-
-local efm_languages = {
-	javascriptreact = { efm_eslintd },
-	javascript = { efm_eslintd },
-	typescriptreact = { efm_eslintd },
-	typescript = { efm_eslintd },
-	-- lua = {
-	-- 	{
-	-- 		formatCanRange = true,
-	-- 		formatCommand = "stylua ${--range-start:charStart} ${--range-end:charEnd} -",
-	-- 		formatStdin = true,
-	-- 		rootMarkers = { "stylua.toml", ".stylua.toml" },
-	-- 	},
-	-- },
-}
-
 -- Use an on_attach function to only map the following keys
 -- after the language server attaches to the current buffer
 ---@param client vim.lsp.Client
@@ -290,16 +255,6 @@ local config = function()
 				}
 			},
 		}
-	})
-
-	server_setup("efm", {
-		filetypes = vim.tbl_keys(efm_languages),
-		settings = {
-			logLevel = 3,
-			logFile = "/tmp/efm.log",
-			rootMarkers = { ".git/" },
-			languages = efm_languages,
-		},
 	})
 
 	server_setup("lua_ls", {
