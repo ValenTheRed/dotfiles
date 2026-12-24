@@ -285,7 +285,7 @@ local config = function()
 			typescript = {
 				inlayHints = {
 					includeInlayFunctionLikeReturnTypeHints = true,
-					includeInlayFunctionParamterTypeHints = true,
+					includeInlayFunctionParameterTypeHints = true,
 					includeInlayVariableTypeHints = true,
 				}
 			},
