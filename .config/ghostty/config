@@ -21,3 +21,6 @@ window-padding-color = extend
 # window colorspace
 
 window-new-tab-position = end
+
+# from https://github.com/sahaj-b/cursor-shaders
+custom-shader = shaders/ghostty/cursor_warp.glsl
