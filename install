@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 
+echo -e "\033[1m==> Sym linking .config and .zshenv...\033[0m"
 ln -s ~/dotfiles/.config ~/.config
 ln -s ~/dotfiles/.zshenv ~/.zshenv
+echo ""
 
+echo -e "\033[1m==> Installing utilities...\033[0m"
 if command -v brew &>/dev/null ; then
     brew install neovim fd rg fzf eza node starship lua-language-server gopls uv
     read -p "Install git-credential-manager? Will most likely require sudo. [y/N] " reply
