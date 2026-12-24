@@ -19,3 +19,5 @@ cursor-invert-fg-bg = true
 
 window-padding-color = extend
 # window colorspace
+
+window-new-tab-position = end
