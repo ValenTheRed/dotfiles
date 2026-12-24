@@ -211,6 +211,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
+local prettierLspRootMarkers = {
+	".prettierrc",
+	".prettierrc.json",
+	".prettierrc.js",
+	".prettierrc.yml",
+	".prettierrc.yaml",
+	".prettierrc.json5",
+	".prettierrc.mjs",
+	".prettierrc.cjs",
+	".prettierrc.toml",
+	"prettier.config.js",
+	"prettier.config.cjs",
+	"prettier.config.mjs",
+}
+
 local config = function()
 	-- For nvim-cmp
 	local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -290,34 +305,35 @@ local config = function()
 	server_setup("ruff")
 	server_setup("basedpyright")
 	server_setup("biome")
-	server_setup("prettier-lsp", {
+
+	server_setup("prettier", {
 		cmd = { "prettier-lsp", "--stdio" },
 		filetypes = {
 			'javascript',
 			'javascriptreact',
 			'typescript',
 			'typescriptreact',
-			'json',
 		},
-		rootMarkers = {
-			".prettierrc",
-			".prettierrc.json",
-			".prettierrc.js",
-			".prettierrc.yml",
-			".prettierrc.yaml",
-			".prettierrc.json5",
-			".prettierrc.mjs",
-			".prettierrc.cjs",
-			".prettierrc.toml",
-			"prettier.config.js",
-			"prettier.config.cjs",
-			"prettier.config.mjs",
-		},
+		rootMarkers = prettierLspRootMarkers,
 		settings = {
 			prettierLsp = {
 				localOnly = false,
 				validate = {
 					enable = false,
+				},
+			}
+		}
+	})
+	server_setup("prettier-json", {
+		cmd = { "prettier-lsp", "--stdio" },
+		filetypes = { 'json' },
+		rootMarkers = prettierLspRootMarkers,
+		settings = {
+			prettierLsp = {
+				localOnly = false,
+				validate = {
+					enable = true,
+					onlySyntaxError = true,
 				},
 			}
 		}
