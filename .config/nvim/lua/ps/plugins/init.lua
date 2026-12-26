@@ -87,8 +87,8 @@ return {
 		config = function()
 			local lang_list = {
 				'jsx', 'tsx', 'javascript',
-				'typescript', 'python', 'go', 'markdown', 'markdown_inline',
-				'html', 'bash', 'sql', 'comment', 'c', 'cpp',
+				'typescript', 'python', 'go',
+				'html', 'bash', 'sql', 'comment', 'cpp',
 				'rust', 'json',
 			}
 			require('nvim-treesitter').install(lang_list)

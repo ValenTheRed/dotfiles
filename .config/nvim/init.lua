@@ -314,7 +314,7 @@ vmap("j", mux_with_g("j"), { expr = true })
 vmap("k", mux_with_g("k"), { expr = true })
 
 -- remap Ex mode. We can still enter it using `gQ`
-nmap("Q", "q:")
+-- nmap("Q", "q:")
 
 cmap("<C-k>", "<Up>")
 cmap("<C-j>", "<Down>")
@@ -350,6 +350,9 @@ nmap("<leader>lc", ":lcd %:p:h<CR>:pwd<CR>", { silent = true })
 -- We can emulate 'zoom' feature by opening the buffer in a new tab.
 -- builtin keymap is <C-W> T. `h CTRL-W`
 
+-- Remap chord for clearning multicursors
+nmap("<M-l>",vim.fn.maparg("<C-l>", "n"))
+
 -- Easy move between split panes
 nmap("<C-j>", "<C-w><C-j>")
 nmap("<C-k>", "<C-w><C-k>")
@@ -362,11 +365,11 @@ tmap("<ESC>", [[<C-\><C-n>]])
 nmap("<C-w><C-v>", ":vne<Cr>", { silent = true })
 nmap("<C-w><C-s>", ":new<Cr>", { silent = true })
 
--- Easy resize of split panes
-nmap("<M-j>", "<C-w><C-->")
-nmap("<M-k>", "<C-w><C-+>")
-nmap("<M-l>", "<C-w><C->>")
-nmap("<M-h>", "<C-w><C-<>")
+-- -- Easy resize of split panes
+-- nmap("<M-j>", "<C-w><C-->")
+-- nmap("<M-k>", "<C-w><C-+>")
+-- nmap("<M-l>", "<C-w><C->>")
+-- nmap("<M-h>", "<C-w><C-<>")
 
 nmap("<leader>erc", ":e $MYVIMRC<CR>")
 nmap("<leader>grc", ":e $MYGVIMRC<CR>")

@@ -74,7 +74,7 @@ FileInfo.component = function(icon_type)
 				return "[+]"
 			end,
 			padding = { right = 1 },
-			color = { gui="bold" },
+			color = { gui = "bold" },
 			cond = function()
 				return vim.bo.modified
 			end,
@@ -188,16 +188,16 @@ insert("b", {
 		return vim.diagnostic.status()
 	end,
 	--- @param out string
-	fmt = function (out)
-		-- The output string ends with "%##" for some reason. This creates a
-		-- right padding space whose color doesn't change as the section's bg
-		-- color changes.
-		return out:sub(0, -4)
+	fmt = function(out)
+		-- Fix: E542: Unbalanced groups.
+		-- The output string now starts with "%#(" and ends with "%#)". lualine
+		-- doesn't support this rule as of yet and eats the suffix.
+		return out:sub(0, -4):sub(4)
 	end
 })
 
 insert("y", {
-	function ()
+	function()
 		return require('lsp-progress').progress()
 	end,
 	-- function()
@@ -287,6 +287,20 @@ return {
 				winbar = winbar.active,
 				inactive_winbar = winbar.inactive,
 			}
+
+			-- NOTE: write statusline with ERROR to file.
+			-- local nvim_opts = require("lualine.utils.nvim_opts")
+			-- local orig_set = nvim_opts.set
+			-- nvim_opts.set = function(name, val, opts)
+			-- 	local ok, err = pcall(orig_set, name, val, opts)
+			-- 	if not ok then
+			-- 		vim.fn.writefile(
+			-- 		{ tostring(name) .. " => " .. tostring(val) },
+			-- 			"/tmp/lualine_err.txt")
+			-- 		error(err)
+			-- 	end
+			-- end
+
 			vim.api.nvim_create_autocmd("User", {
 				group = vim.api.nvim_create_augroup(
 					"lualine_lsp_progress",

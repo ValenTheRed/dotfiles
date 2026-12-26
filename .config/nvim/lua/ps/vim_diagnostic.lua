@@ -22,6 +22,13 @@ local text = {
 vim.diagnostic.config {
 	virtual_text = { prefix = "●", },
 	signs = false,
+	jump = {
+		on_jump = function(diagnostic, bufnr)
+			vim.diagnostic.open_float {
+				scope = 'cursor', source = true, focus = false
+			}
+		end
+	},
 	status = {
 		format = function(counts)
 			local items = {}
@@ -51,14 +58,14 @@ nmap("dl", vim.diagnostic.setloclist, "vim.diagnostic.setloclist")
 nmap(
 	"[d",
 	function()
-		vim.diagnostic.jump({ count = -1, float = true })
+		vim.diagnostic.jump { count = -1, }
 	end,
 	"jump to previous diagnostic in buffer"
 )
 nmap(
 	"]d",
 	function()
-		vim.diagnostic.jump({ count = 1, float = true })
+		vim.diagnostic.jump { count = 1, }
 	end,
 	"jump to next diagnostic in buffer"
 )
