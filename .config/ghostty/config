@@ -20,6 +20,7 @@ split-divider-color = #ffce9d
 
 window-padding-color = extend
 window-new-tab-position = end
+window-save-state = always
 
 # from https://github.com/sahaj-b/cursor-shaders
 custom-shader = shaders/ghostty/cursor_warp.glsl
