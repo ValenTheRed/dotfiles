@@ -64,7 +64,7 @@ if [[ "$reply" == [yY] ]]; then
     esac
     if [[ "$accent_color" == \#* ]]; then
         perl -i -spe 's/(# )?(split-divider-color =).*/$2 ${a}/' -- -a="$accent_color" .config/ghostty/config
-    elif
+    else
         echo -e "\033[0;31m==> No color defined for accent color: $accent_color\033[0m"
     fi
 fi
