@@ -16,7 +16,7 @@ keybind = super+z=toggle_split_zoom
 
 tab-inherit-working-directory = false
 cursor-invert-fg-bg = true
-# split-divider-color = red
+split-divider-color = #ffce9d
 
 window-padding-color = extend
 window-new-tab-position = end

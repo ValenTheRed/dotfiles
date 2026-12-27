@@ -37,6 +37,38 @@ fi
 #     fi
 # fi
 
+read -p  "Change ghostty's divider color? [y/N] " reply
+if [[ "$reply" == [yY] ]]; then
+    accent_color=""
+    os_kernel="$(uname -s)"
+    if [[ "${os_kernel}" == Darwin* ]]; then
+        accent_color="$(defaults read -g AppleAccentColor 2>/dev/null)"
+    elif [[ "${os_kernel}" == Linux* ]] ; then
+        # tr trims single quote
+        accent_color="$(gsettings get org.gnome.desktop.interface accent-color | tr -d $'\047')"
+    fi
+    case "$accent_color" in
+        6|pink)
+            accent_color="#fcafd2" ;;
+        3|green)
+            accent_color="#a3dbad" ;;
+        1|orange)
+            accent_color="#ffce9d" ;;
+        -1|slate) ;;
+        0|red) ;;
+        2|yellow) ;;
+        4|blue) ;;
+        5|purple) ;;
+        teal) ;;
+        *) ;;
+    esac
+    if [[ "$accent_color" == \#* ]]; then
+        perl -i -spe 's/(# )?(split-divider-color =).*/$2 ${a}/' -- -a="$accent_color" .config/ghostty/config
+    elif
+        echo -e "\033[0;31m==> No color defined for accent color: $accent_color\033[0m"
+    fi
+fi
+
 echo "Current git name and email: '$(git config --global user.name)' and '$(git config --global user.email)'"
 read -p "Change git name and email? [y/N] " reply
 echo ''
