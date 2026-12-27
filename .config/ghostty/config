@@ -1,6 +1,7 @@
 font-family = JetBrains Mono NL
 font-thicken = true
 adjust-cell-width = -5%
+macos-option-as-alt = true
 
 theme = ps_dark
 
@@ -18,8 +19,6 @@ cursor-invert-fg-bg = true
 # split-divider-color = red
 
 window-padding-color = extend
-# window colorspace
-
 window-new-tab-position = end
 
 # from https://github.com/sahaj-b/cursor-shaders
