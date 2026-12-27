@@ -57,6 +57,10 @@ bindkey -v "^H" backward-delete-char
 bindkey -v "^?" backward-delete-char
 bindkey "^[[Z" reverse-menu-complete # <S-Tab> to go backwards in tab completion
 
+# macOS only options. Disables creation of `.zsh_sessions` in $ZDOTDIR by
+# Terminal. With `share_history`, it's no longer required.
+SHELL_SESSIONS_DISABLE=1
+
 # History settings
 # Setting HISTFILE again because /etc/zshrc sets it, which is sourced after
 # ~/.zshenv (and ${ZDOTDIR}/zsh/.zprofile both).
@@ -69,8 +73,6 @@ fi
 HISTSIZE=4000000000 # 4294967296 = 2^32
 SAVEHIST=$HISTSIZE
 HIST_STAMPS="yyyy-mm-dd"
-setopt append_history           # allow multiple sessions to append to one history
-setopt extended_history         # Record the timestamps along with the commands
 setopt hist_save_no_dups        # do not save duplicated command
 setopt hist_expire_dups_first   # expire duplicates first when trimming history
 setopt hist_find_no_dups        # When searching history, don't repeat
@@ -79,8 +81,7 @@ setopt hist_ignore_all_dups     # ignore duplicate entries even if they aren't p
 setopt hist_ignore_space        # prefix command with a space to skip it's recording
 setopt hist_reduce_blanks       # Remove extra blanks from each command added to history
 setopt hist_verify              # Don't execute immediately upon history expansion
-setopt inc_append_history       # Write to history file immediately, not when shell quits
-setopt share_history            # Share history among all sessions
+setopt share_history            # Share history among all sessions. See for
 
 # Misc
 setopt interactive_comments     # allow # comments in shell; good for copy/paste
