@@ -21,7 +21,8 @@ stty -ixon
 autoload -Uz edit-command-line && zle -N edit-command-line
 bindkey -M vicmd V edit-command-line
 
-autoload -Uz compinit && compinit
+autoload -Uz compinit && compinit -d "${XDG_CACHE_HOME}/zsh/zcompdump"
+
 # smart case matching. `cd d<TAB>` will match `Doc` and `doc`.
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
