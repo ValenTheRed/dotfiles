@@ -55,7 +55,7 @@ return {
 		"catgoose/nvim-colorizer.lua",
 		event = "BufReadPre",
 		opts = {}, -- set to setup table
-	}, -- }}}
+	},       -- }}}
 	-- {{{ indent-blankline.nvim
 	{
 		"lukas-reineke/indent-blankline.nvim",
@@ -66,7 +66,7 @@ return {
 			}
 		end,
 	}, -- }}}
-	--{{{ nvim-ts-autotag
+	-- {{{ nvim-ts-autotag
 	{
 		"windwp/nvim-ts-autotag",
 		config = function()
@@ -81,7 +81,7 @@ return {
 		end,
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
 	}, --}}}
-	--{{{ nvim-treesitter
+	-- {{{ nvim-treesitter
 	{
 		"nvim-treesitter/nvim-treesitter",
 		config = function()
@@ -130,7 +130,7 @@ return {
 			end, { silent = true })
 		end,
 	}, -- }}}
-	-- {{{ LunarWatcher/auto-pairs
+	-- {{{ auto-pairs
 	{
 		"LunarWatcher/auto-pairs",
 		config = function()
@@ -152,10 +152,30 @@ return {
 		end,
 	}, -- }}}
 	"mfussenegger/nvim-jdtls",
+	-- {{{ atone.nvim
 	{
 		"XXiaoA/atone.nvim",
 		cmd = "Atone",
 		opts = {}, -- your configuration here
-	}
+	},
+	-- }}}
+	-- {{{ render-markdown.nvim
+	{
+		'MeanderingProgrammer/render-markdown.nvim',
+		dependencies = { 'nvim-treesitter/nvim-treesitter' }, -- if you use the mini.nvim suite
+		-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' }, -- if you use the mini.nvim suite
+		-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },        -- if you use standalone mini plugins
+		-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
+		---@module 'render-markdown'
+		---@type render.md.UserConfig
+		opts = {},
+	},
+	-- }}}
+	-- {{{ vim-sleuth
+	{
+		"tpope/vim-sleuth",
+		ft = { "json" },
+	},
+	-- }}}
 }
 -- vim: set fdm=marker fdl=0:
