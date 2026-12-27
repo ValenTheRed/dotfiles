@@ -393,6 +393,8 @@ search_maps("N")
 search_maps("*")
 search_maps("#")
 
+nmap("-", ":Oil<CR>")
+
 -- }}}
 
 -- vim: set fdm=marker fdl=0:
