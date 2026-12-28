@@ -1,4 +1,5 @@
 font-family = JetBrains Mono NL
+font-size = 13
 font-thicken = true
 adjust-cell-width = -5%
 macos-option-as-alt = true
