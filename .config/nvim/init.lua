@@ -1,7 +1,7 @@
 local letg = vim.g
 local set = vim.opt
 
---{{{ Vim options
+-- {{{ Vim options
 
 letg.mapleader = " "
 
@@ -69,35 +69,40 @@ set.matchpairs:append("<:>")
 
 set.fillchars:append("diff:╱,fold: ")
 
-myfoldtext = function()
+set.foldtext = function()
 	local foldstart, foldend, folddashes, foldlevel =
 		vim.v.foldstart, vim.v.foldend, vim.v.folddashes, vim.v.foldlevel
-	local icon = {
-		full = "",
+	local icon = ({
+		full = "", -- " ", "", "",
 		outline = "󰬫",
-	}
-	local first_line =
-		vim.api.nvim_buf_get_lines(0, foldstart - 1, foldstart, false)[1]
-	if first_line == nil then
-		first_line = "first_line is nil"
-	else
-		local delim_idx = string.find(vim.o.foldmarker, ",")
-		local fmr_start = string.sub(vim.o.foldmarker, 1, delim_idx - 1)
-		local fmr_end = string.sub(vim.o.foldmarker, delim_idx + 1)
-		first_line = string.gsub(first_line, fmr_start, "")
-		first_line = string.gsub(first_line, fmr_end, "")
-		first_line =
-			string.gsub(first_line, "\t", string.rep(" ", vim.o.tabstop))
+	}).full
+	local line = vim.api.nvim_buf_get_lines(
+		0,
+		foldstart - 1,
+		foldstart,
+		false
+	)[1]
+	line = line and line or ""
+	local foldmarkers = vim.split(vim.o.foldmarker, ",")
+	if #foldmarkers ~= 2 then
+		-- TODO: handle
 	end
-	return string.format(
-		"%s %s ...%d lines",
-		first_line,
-		icon.full,
-		foldend - foldstart
-	)
+	local has_fmr = line:match(foldmarkers[1])
+	line = line
+		:gsub(foldmarkers[1], icon)
+		:gsub("\t", string.rep(" ", vim.o.tabstop))
+	if has_fmr then
+		return line
+	else
+		line = line:gsub("^(%s*).*", "%1")
+		return string.format(
+			"%s%s %d lines",
+			line,
+			icon,
+			foldend - foldstart + 1
+		)
+	end
 end
-
-set.foldtext = "v:lua.myfoldtext()"
 
 set.splitright = true
 set.splitbelow = true
@@ -351,7 +356,7 @@ nmap("<leader>lc", ":lcd %:p:h<CR>:pwd<CR>", { silent = true })
 -- builtin keymap is <C-W> T. `h CTRL-W`
 
 -- Remap chord for clearning multicursors
-nmap("<M-l>",vim.fn.maparg("<C-l>", "n"))
+nmap("<M-l>", vim.fn.maparg("<C-l>", "n"))
 
 -- Easy move between split panes
 nmap("<C-j>", "<C-w><C-j>")
