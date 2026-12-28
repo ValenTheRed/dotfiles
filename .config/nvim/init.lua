@@ -1,39 +1,38 @@
 local letg = vim.g
-local set = vim.opt
 
 -- {{{ Vim options
 
 letg.mapleader = " "
 
 -- use true colours; for nvim-colorizer.lua
-set.termguicolors = true
+vim.o.termguicolors = true
 
 -- allow mouse
-set.mouse = { n = true, v = true, i = true }
+vim.o.mouse = { n = true, v = true, i = true }
 
 -- Set the order of file encodings when reading and creating files.
-set.fileencodings = { "utf-8" }
+vim.o.fileencodings = { "utf-8" }
 
 --Set the order of line endings when reading and creating files.
-set.fileformats = { "unix", "dos", "mac" }
+vim.o.fileformats = { "unix", "dos", "mac" }
 
 -- number column
-set.number = true
-set.relativenumber = true
+vim.o.number = true
+vim.o.relativenumber = true
 
 -- always convert `tab` into spaces
-set.expandtab = true
-set.tabstop = 4
-set.shiftwidth = 4
-set.softtabstop = 4
+vim.o.expandtab = true
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
 
 -- Ignore case unless capital letters present in search
-set.ignorecase = true
-set.smartcase = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
-set.wildignorecase = true
+vim.o.wildignorecase = true
 
-set.wildignore:append {
+vim.opt.wildignore:append {
 	"*/tmp/*",
 	"*/virenvs/*",
 	"*/venvs/*",
@@ -44,32 +43,32 @@ set.wildignore:append {
 }
 
 -- hightlight current line
-set.cursorline = true
+vim.o.cursorline = true
 
 -- delay changing from insert to normal mode in lightline reduced
-set.ttimeout = true
+vim.o.ttimeout = true
 
 -- fold along indent
-set.foldmethod = "indent"
-set.foldlevelstart = 99 -- don't start fold when file is opened
+vim.o.foldmethod = "indent"
+vim.o.foldlevelstart = 99 -- don't start fold when file is opened
 
 -- change signcolumn to accomodate signs
-set.signcolumn = "auto"
+vim.o.signcolumn = "auto"
 
 -- time -- in ms -- after which swap file will be written
-set.updatetime = 1000
+vim.o.updatetime = 1000
 
 -- for the popup menu in insert mode
-set.completeopt = { "menuone", "noselect" }
+vim.o.completeopt = { "menuone", "noselect" }
 
 -- NOTE: make sure to set the colour of the colour column wiht the colourscheme
-set.colorcolumn = "80"
+vim.o.colorcolumn = "80"
 
-set.matchpairs:append("<:>")
+vim.opt.matchpairs:append("<:>")
 
-set.fillchars:append("diff:╱,fold: ")
+vim.opt.fillchars:append("diff:╱,fold: ")
 
-set.foldtext = function()
+vim.o.foldtext = function()
 	local foldstart, foldend, folddashes, foldlevel =
 		vim.v.foldstart, vim.v.foldend, vim.v.folddashes, vim.v.foldlevel
 	local icon = ({
@@ -104,22 +103,22 @@ set.foldtext = function()
 	end
 end
 
-set.splitright = true
-set.splitbelow = true
+vim.o.splitright = true
+vim.o.splitbelow = true
 
 -- use undo files. Undo directory set sensibly by default
-set.undofile = true
+vim.o.undofile = true
 
 -- inc/dec works with alphabets
-set.nrformats:append("alpha")
+vim.opt.nrformats:append("alpha")
 
 -- save window sizes with :mks
-set.sessionoptions:append { "resize", "winpos" }
+vim.opt.sessionoptions:append { "resize", "winpos" }
 
 -- Patience is better than the default in some cases.
 -- Explanation of indent-heuristic:
 -- https://vimways.org/2018/the-power-of-diff/#the-indent-heuristics
-set.diffopt:append {
+vim.opt.diffopt:append {
 	"algorithm:patience",
 	"indent-heuristic",
 	"linematch:60",
@@ -129,14 +128,14 @@ set.diffopt:append {
 if vim.fn.executable("rg") then
 	-- Surrounding `!.git` with quotes makes :grep not work :( for unknown
 	-- reasons.
-	set.grepprg =
+	vim.o.grepprg =
 	[[rg --no-config --smart-case --hidden --glob !.git --trim --vimgrep]]
-	set.grepformat:prepend("%f:%l:%c:%m")
+	vim.opt.grepformat:prepend("%f:%l:%c:%m")
 end
 
-set.linebreak = true
+vim.o.linebreak = true
 
-set.listchars:append {
+vim.opt.listchars:append {
 	tab = "——›",
 	trail = "␣",
 	-- TODO: change the number of spaces depending upon the shiftwidth of the
@@ -145,14 +144,14 @@ set.listchars:append {
 	eol = "↲",
 }
 
-set.showbreak = "↪ "
+vim.o.showbreak = "↪ "
 
 -- If last line of files doesn't have EOL, don't insert it.
-set.fixendofline = false
+vim.o.fixendofline = false
 
-set.mousescroll = { 'hor:1', 'ver:1' }
+vim.o.mousescroll = { 'hor:1', 'ver:1' }
 
-set.winborder = 'rounded'
+vim.o.winborder = 'rounded'
 --}}}
 
 -- {{{ Plugins
@@ -168,7 +167,7 @@ if not vim.loop.fs_stat(lazypath) then
 		lazypath,
 	}
 end
-set.runtimepath:prepend(lazypath)
+vim.opt.runtimepath:prepend(lazypath)
 
 -- load ./lua/ps/plugins
 -- colorscheme is set there
