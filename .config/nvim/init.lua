@@ -68,11 +68,13 @@ vim.opt.matchpairs:append("<:>")
 
 vim.opt.fillchars:append("diff:╱,fold: ")
 
+vim.g.foldtextonlytext = { "json" }
 vim.o.foldtext = function()
 	local foldstart, foldend, folddashes, foldlevel =
 		vim.v.foldstart, vim.v.foldend, vim.v.folddashes, vim.v.foldlevel
 	local icon = ({
 		full = "", -- " ", "", "",
+		sep = " ", -- "•"
 		outline = "󰬫",
 	}).full
 	local line = vim.api.nvim_buf_get_lines(
@@ -83,23 +85,30 @@ vim.o.foldtext = function()
 	)[1]
 	line = line and line or ""
 	local foldmarkers = vim.split(vim.o.foldmarker, ",")
-	if #foldmarkers ~= 2 then
-		-- TODO: handle
-	end
+	-- if #foldmarkers ~= 2 then end -- TODO: handle
 	local has_fmr = line:match(foldmarkers[1])
 	line = line
 		:gsub(foldmarkers[1], icon)
 		:gsub("\t", string.rep(" ", vim.o.tabstop))
 	if has_fmr then
-		return line
+		-- Remove '%s' and all escape all non-alphanumeric characters to make
+		-- them unrecognisable for lua pattern.
+		local escaped = (vim.o.commentstring or "")
+			:gsub("%%s", "")
+			:gsub("([^%w])", "%%%1")
+		return line:gsub(escaped, "")
 	else
-		line = line:gsub("^(%s*).*", "%1")
-		return string.format(
-			"%s%s %d lines",
-			line,
-			icon,
-			foldend - foldstart + 1
-		)
+		local indent, text = line:match("^(%s*)(.*)")
+		if vim.tbl_contains(vim.g.foldtextonlytext, vim.o.ft) then
+			return ("%s%s %s"):format(indent, icon, text)
+		else
+			return ("%s%s %d lines"):format(
+				indent,
+				icon,
+				foldend - foldstart + 1,
+				text
+			)
+		end
 	end
 end
 
