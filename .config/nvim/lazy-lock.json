@@ -22,7 +22,7 @@
   "nvim-web-devicons": { "branch": "master", "commit": "5b9067899ee6a2538891573500e8fd6ff008440f" },
   "oil.nvim": { "branch": "master", "commit": "17c0a8faaf48298a0c0cfb0d757c0eaee4ff7a32" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
-  "psmdc.nvim": { "branch": "nvim-v0.12.2", "commit": "f36f7fc49d4e7d77c7cc839a01a66fb58a30f5b0" },
+  "psmdc.nvim": { "branch": "master", "commit": "e3dfb0ec39f9215d0956bc8d73bdfdaf4b8075dd" },
   "rename.vim": { "branch": "master", "commit": "f133763b0bbd79039f4e071a467ea8fc27d97dbd" },
   "render-markdown.nvim": { "branch": "main", "commit": "b3d6a251f7755a7095e637db387e2b8eb6964ca7" },
   "tabular": { "branch": "master", "commit": "7bd1d0de5d390834220b7d0a791bb9734fafa0cc" },

@@ -10,7 +10,7 @@ return {
 			vim.cmd.colorscheme("psmdc_dark")
 		end,
 		priority = 1000,
-		branch = "nvim-v0.12.2",
+		branch = "master",
 		-- dir = "~/repo/psmdc.nvim",
 		dev = false,
 	}, -- }}}
