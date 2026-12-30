@@ -11,8 +11,9 @@ window-save-state = always
 tab-inherit-working-directory = false
 
 theme = ps_dark
-cursor-invert-fg-bg = true
-split-divider-color = #ffce9d
+cursor-color = cell-foreground
+cursor-text = cell-background
+split-divider-color = #a3dbad
 # from https://github.com/sahaj-b/cursor-shaders
 custom-shader = shaders/ghostty/cursor_warp.glsl
 
