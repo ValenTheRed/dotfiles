@@ -10,27 +10,50 @@ set ideajoin
 
 let mapleader = " "
 
-map gr :action ShowUsages<CR>
-map <leader>fg :action FindInPath<CR>
-map <leader>ff :action RecentFiles<CR>
-map <leader>fd :action GotoFile<CR>
-map za :action ExpandCollapseToggleAction<CR>
+nnoremap <leader>fg :action FindInPath<CR>
+nnoremap <leader>fm :action RecentFiles<CR>
+nnoremap <leader>fd :action GotoFile<CR>
 
-map <leader>hr :action Vcs.RollbackChangedLines<CR>
-map [c :action VcsShowPrevChangeMarker<CR>
-map ]c :action VcsShowNextChangeMarker<CR>
-map [q :action PreviousOccurence<CR>
-map ]q :action NextOccurence<CR>
-map [d :action GotoPreviousError<CR>
-map ]d :action GotoNextError<CR>
-map d- :action ShowErrorDescription<CR>
+nnoremap [q :action PreviousOccurence<CR>
+nnoremap ]q :action NextOccurence<CR>
+nnoremap [d :action GotoPreviousError<CR>
+nnoremap ]d :action GotoNextError<CR>
+nnoremap d- :action ShowErrorDescription<CR>
 " A more general action than `ShowErrorDescription`.
 "map <leader>h :action ShowHoverInfo<CR>
 
-map <leader>rn :action RenameElement<CR>
+nnoremap [c         :action VcsShowPrevChangeMarker<CR>
+nnoremap ]c         :action VcsShowNextChangeMarker<CR>
+nnoremap <leader>hr :action Vcs.RollbackChangedLines<CR>
+nnoremap <leader>hS :action Git.Stage.Add<CR>
+nnoremap <leader>hU :action Git.Stage.Reset<CR>
+nnoremap <leader>hR :action Git.Stage.Revert<CR>
+nnoremap <leader>hp :action Vcs.ShowDiffChangedLines<CR>
 
+nnoremap gd         :action GotoDeclaration<CR>
+nnoremap gD         :action GotoTypeDeclaration<CR>
+nnoremap gri        :action GotoImplementation<CR>
+nnoremap grt        :action GotoTypeDeclaration<CR>
+nnoremap grr        :action ShowUsages<CR>
+nnoremap gO         :action FileStructurePopup<CR>
+"nnoremap <space>wr  :action GotoSymbol<CR>
+nnoremap gs         :action ParameterInfo<CR>
+nnoremap K          :action QuickJavaDoc<CR>
+nnoremap gra        :action ShowIntentionActions<CR>
+nnoremap grn        :action RenameElement<CR>
+nnoremap <space>ft  :action ReformatCode<CR>
+nnoremap <space>dh  :action HighlightUsagesInFile<CR>
+nnoremap ghi        :action ToggleInlayHintsGloballyAction<CR>
+
+nnoremap - :action SelectInProjectView<CR>
+
+nnoremap za :action ExpandCollapseToggleAction<CR>
 nnoremap <C-h> <C-w><C-h>
 nnoremap <C-l> <C-w><C-l>
 nnoremap <C-j> <C-w><C-j>
 nnoremap <C-k> <C-w><C-k>
 nnoremap Y y$
+nnoremap n nzz
+nnoremap N Nzz
+nnoremap * *zz
+nnoremap # #zz
